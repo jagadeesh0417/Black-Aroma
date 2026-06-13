@@ -32,6 +32,17 @@ export interface CartItem {
   weight: string;
 }
 
+export interface PaymentTransaction {
+  id: string;
+  type: "payment" | "refund" | "partial_refund";
+  amount: number;
+  status: "success" | "failed" | "pending";
+  method: string;
+  reference: string;
+  description: string;
+  createdAt: string;
+}
+
 export interface Order {
   id: string;
   userId?: string;
@@ -44,6 +55,7 @@ export interface Order {
   status: OrderStatus;
   paymentMethod: PaymentMethod;
   paymentStatus: PaymentStatus;
+  transactions: PaymentTransaction[];
   shippingAddress: Address;
   billingAddress: Address;
   email: string;
@@ -51,6 +63,20 @@ export interface Order {
   notes?: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface StockTransaction {
+  id: string;
+  productId: string;
+  productName: string;
+  productImage: string;
+  change: number;
+  previousStock: number;
+  newStock: number;
+  type: "manual" | "order" | "refund" | "restock";
+  reason: string;
+  createdBy: string;
+  createdAt: string;
 }
 
 export type OrderStatus = "pending" | "confirmed" | "processing" | "shipped" | "delivered" | "cancelled" | "refunded";

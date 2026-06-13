@@ -2,20 +2,22 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Search, Edit2, Trash2, ChevronDown, X, Check } from "lucide-react";
-import { products as initialProducts, categories } from "@/lib/dummy-data";
+import { Plus, Search, Edit2, Trash2, ChevronDown, X, Check, AlertTriangle } from "lucide-react";
+import { products as initialProducts, categories, stockTransactions } from "@/lib/dummy-data";
 import { formatPrice, cn, generateId } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import type { Product } from "@/types";
+import type { Product, StockTransaction } from "@/types";
 import toast from "react-hot-toast";
 
 export default function AdminProductsPage() {
   const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [txns, setTxns] = useState<StockTransaction[]>(stockTransactions);
   const [search, setSearch] = useState("");
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [isAdding, setIsAdding] = useState(false);
   const [showForm, setShowForm] = useState(false);
+  const stockThreshold = 10;
 
   const filtered = products.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()));
 
@@ -78,10 +80,42 @@ export default function AdminProductsPage() {
     };
 
     if (editingProduct) {
+      const oldProduct = products.find((p) => p.id === editingProduct.id);
       setProducts(products.map((p) => (p.id === editingProduct.id ? product : p)));
+      if (oldProduct && oldProduct.stockCount !== product.stockCount) {
+        const change = product.stockCount - oldProduct.stockCount;
+        const txn: StockTransaction = {
+          id: `st-${Date.now()}`,
+          productId: product.id,
+          productName: product.name,
+          productImage: product.images[0] || "",
+          change,
+          previousStock: oldProduct.stockCount,
+          newStock: product.stockCount,
+          type: "manual",
+          reason: "Stock updated via product edit",
+          createdBy: "Admin",
+          createdAt: new Date().toISOString(),
+        };
+        setTxns([txn, ...txns]);
+      }
       toast.success("Product updated");
     } else {
       setProducts([product, ...products]);
+      const txn: StockTransaction = {
+        id: `st-${Date.now()}`,
+        productId: product.id,
+        productName: product.name,
+        productImage: product.images[0] || "",
+        change: product.stockCount,
+        previousStock: 0,
+        newStock: product.stockCount,
+        type: "restock",
+        reason: "New product added",
+        createdBy: "Admin",
+        createdAt: new Date().toISOString(),
+      };
+      setTxns([txn, ...txns]);
       toast.success("Product added");
     }
     resetForm();
@@ -191,7 +225,16 @@ export default function AdminProductsPage() {
                   </td>
                   <td className="p-4"><span className="text-cream/60 text-sm">{product.category}</span></td>
                   <td className="p-4"><span className="text-gold font-semibold text-sm">{formatPrice(product.price)}</span></td>
-                  <td className="p-4"><span className="text-cream/60 text-sm">{product.stockCount}</span></td>
+                  <td className="p-4">
+                    <span className="flex items-center gap-1.5">
+                      <span className="text-cream/60 text-sm">{product.stockCount}</span>
+                      {product.stockCount <= stockThreshold && (
+                        <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium bg-red-500/10 text-red-400">
+                          <AlertTriangle size={10} /> Low
+                        </span>
+                      )}
+                    </span>
+                  </td>
                   <td className="p-4">
                     <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${product.inStock ? "bg-green-500/10 text-green-400" : "bg-red-500/10 text-red-400"}`}>
                       {product.inStock ? <Check size={12} /> : <X size={12} />}

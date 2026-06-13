@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { IndianRupee, ShoppingCart, Users, Package, TrendingUp, TrendingDown, ArrowUpRight } from "lucide-react";
-import { products, sampleOrders } from "@/lib/dummy-data";
+import { IndianRupee, ShoppingCart, Users, Package, TrendingUp, TrendingDown, ArrowUpRight, AlertTriangle } from "lucide-react";
+import { products, sampleOrders, stockTransactions } from "@/lib/dummy-data";
 import { formatPrice, formatDate } from "@/lib/utils";
 import Link from "next/link";
 
@@ -80,6 +80,29 @@ export default function AdminDashboardPage() {
           </motion.div>
         ))}
       </div>
+
+      {(() => {
+        const lowStock = products.filter((p) => p.stockCount <= 10);
+        if (lowStock.length === 0) return null;
+        return (
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
+            <Link href="/admin/stock" className="block p-4 rounded-xl bg-red-500/10 border border-red-500/20 hover:bg-red-500/15 transition-all">
+              <div className="flex items-center gap-3">
+                <div className="p-2 rounded-lg bg-red-500/20">
+                  <AlertTriangle size={20} className="text-red-400" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-red-400 font-semibold">Low Stock Alert</h3>
+                  <p className="text-red-300/70 text-sm mt-0.5">
+                    {lowStock.map((p) => `${p.name} (${p.weight}) — ${p.stockCount} left`).join(", ")}
+                  </p>
+                </div>
+                <ArrowUpRight size={18} className="text-red-400/50" />
+              </div>
+            </Link>
+          </motion.div>
+        );
+      })()}
 
       <div className="grid lg:grid-cols-2 gap-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="p-6 rounded-2xl glass">

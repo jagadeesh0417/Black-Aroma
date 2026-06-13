@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ChevronDown, Eye, X, Package, MapPin, CreditCard } from "lucide-react";
+import { Search, ChevronDown, Eye, X, Package, MapPin, CreditCard, CheckCircle, XCircle, Clock, ArrowRight } from "lucide-react";
 import { sampleOrders } from "@/lib/dummy-data";
 import { formatPrice, formatDate, cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -152,6 +152,32 @@ export default function AdminOrdersPage() {
                   <div className="flex justify-between text-sm"><span className="text-cream/60">Method</span><span className="text-cream capitalize">{selectedOrder.paymentMethod}</span></div>
                   <div className="flex justify-between text-sm mt-2"><span className="text-cream/60">Status</span><span className={`capitalize ${selectedOrder.paymentStatus === "paid" ? "text-green-400" : "text-yellow-400"}`}>{selectedOrder.paymentStatus}</span></div>
                 </div>
+
+                {selectedOrder.transactions.length > 0 && (
+                  <div className="p-4 rounded-xl glass">
+                    <h3 className="text-white font-medium mb-4 flex items-center gap-2"><Clock size={16} className="text-gold" /> Transaction History</h3>
+                    <div className="space-y-3">
+                      {selectedOrder.transactions.map((tx, i) => (
+                        <div key={tx.id} className="flex gap-3">
+                          <div className="flex flex-col items-center">
+                            <div className={`p-1.5 rounded-full ${tx.status === "success" ? "bg-green-500/20 text-green-400" : tx.status === "failed" ? "bg-red-500/20 text-red-400" : "bg-yellow-500/20 text-yellow-400"}`}>
+                              {tx.status === "success" ? <CheckCircle size={14} /> : tx.status === "failed" ? <XCircle size={14} /> : <Clock size={14} />}
+                            </div>
+                            {i < selectedOrder.transactions.length - 1 && <div className="w-px flex-1 bg-white/5 mt-1" />}
+                          </div>
+                          <div className="flex-1 pb-3">
+                            <div className="flex justify-between">
+                              <p className="text-cream text-sm font-medium capitalize">{tx.type.replace("_", " ")}</p>
+                              <span className="text-cream/40 text-xs">{new Date(tx.createdAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}</span>
+                            </div>
+                            <p className="text-cream/50 text-xs mt-0.5">{tx.description}</p>
+                            <p className="text-cream/40 text-xs mt-0.5">Ref: {tx.reference}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </motion.div>
           </>

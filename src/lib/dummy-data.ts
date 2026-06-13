@@ -1,4 +1,4 @@
-import { Product, Testimonial, Coupon, Order } from "@/types";
+import { Product, Testimonial, Coupon, Order, StockTransaction } from "@/types";
 
 export const products: Product[] = [
   {
@@ -171,6 +171,9 @@ export const sampleOrders: Order[] = [
     status: "delivered",
     paymentMethod: "razorpay",
     paymentStatus: "paid",
+    transactions: [
+      { id: "txn-001", type: "payment", amount: 178, status: "success", method: "Razorpay (UPI)", reference: "pay_O8Kx2mPL9cQj5n", description: "Payment via UPI", createdAt: "2024-05-01T10:31:00Z" },
+    ],
     shippingAddress: { line1: "123, Nagarbhavi Main Road", city: "Bangalore", state: "Karnataka", pincode: "560072", country: "India" },
     billingAddress: { line1: "123, Nagarbhavi Main Road", city: "Bangalore", state: "Karnataka", pincode: "560072", country: "India" },
     email: "customer@example.com",
@@ -188,6 +191,7 @@ export const sampleOrders: Order[] = [
     status: "processing",
     paymentMethod: "cod",
     paymentStatus: "pending",
+    transactions: [],
     shippingAddress: { line1: "456 Brigade Road", city: "Bangalore", state: "Karnataka", pincode: "560001", country: "India" },
     billingAddress: { line1: "456 Brigade Road", city: "Bangalore", state: "Karnataka", pincode: "560001", country: "India" },
     email: "user@example.com",
@@ -195,6 +199,16 @@ export const sampleOrders: Order[] = [
     createdAt: "2024-06-10T15:45:00Z",
     updatedAt: "2024-06-10T15:45:00Z",
   },
+];
+
+export const stockTransactions: StockTransaction[] = [
+  { id: "st-001", productId: "1", productName: "Special Biryani Masala", productImage: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200", change: 100, previousStock: 0, newStock: 100, type: "restock", reason: "Initial stock addition", createdBy: "Admin", createdAt: "2024-01-15T09:00:00Z" },
+  { id: "st-002", productId: "2", productName: "Special Garam Masala", productImage: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200", change: 150, previousStock: 0, newStock: 150, type: "restock", reason: "Initial stock addition", createdBy: "Admin", createdAt: "2024-02-01T10:00:00Z" },
+  { id: "st-003", productId: "3", productName: "Special Biryani Masala 50g", productImage: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200", change: 120, previousStock: 0, newStock: 120, type: "restock", reason: "Initial stock addition", createdBy: "Admin", createdAt: "2024-03-01T11:00:00Z" },
+  { id: "st-004", productId: "4", productName: "Special Garam Masala 100g", productImage: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=200", change: 90, previousStock: 0, newStock: 90, type: "restock", reason: "Initial stock addition", createdBy: "Admin", createdAt: "2024-03-15T09:30:00Z" },
+  { id: "st-005", productId: "1", productName: "Special Biryani Masala", productImage: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200", change: -2, previousStock: 100, newStock: 98, type: "order", reason: "Order ORD-001 fulfilled", createdBy: "System", createdAt: "2024-05-01T10:35:00Z" },
+  { id: "st-006", productId: "2", productName: "Special Garam Masala", productImage: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200", change: -3, previousStock: 150, newStock: 147, type: "order", reason: "Order ORD-002 fulfilled", createdBy: "System", createdAt: "2024-06-10T15:50:00Z" },
+  { id: "st-007", productId: "3", productName: "Special Biryani Masala 50g", productImage: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200", change: 30, previousStock: 120, newStock: 150, type: "manual", reason: "Manual adjustment - inventory check", createdBy: "Admin", createdAt: "2024-06-15T14:00:00Z" },
 ];
 
 export const categories = [
