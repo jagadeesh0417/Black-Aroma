@@ -60,7 +60,7 @@ export default function CartPage() {
                     <Image src={item.image} alt={item.name} fill className="object-cover" />
                   </div>
                   <div className="flex-1">
-                    <Link href={`/product/${item.productId}`} className="text-lg font-playfair text-white hover:text-gold transition-colors">
+                    <Link href={`/products/${item.slug}`} className="text-lg font-playfair text-white hover:text-gold transition-colors">
                       {item.name}
                     </Link>
                     <p className="text-cream/50 text-sm mt-1">{item.weight}</p>

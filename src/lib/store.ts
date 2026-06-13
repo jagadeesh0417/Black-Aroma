@@ -33,6 +33,7 @@ export const useCartStore = create<CartStore>((set, get) => ({
           {
             id: `cart-${product.id}-${Date.now()}`,
             productId: product.id,
+            slug: product.slug,
             name: product.name,
             price: product.price,
             quantity,

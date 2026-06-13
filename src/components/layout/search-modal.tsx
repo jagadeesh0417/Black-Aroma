@@ -79,7 +79,7 @@ export function SearchModal() {
                   {results.map((product) => (
                     <Link
                       key={product.id}
-                      href={`/product/${product.slug}`}
+                      href={`/products/${product.slug}`}
                       onClick={toggleSearch}
                       className="flex items-center gap-4 p-3 rounded-xl hover:bg-white/5 transition-colors"
                     >

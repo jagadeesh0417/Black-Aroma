@@ -163,7 +163,7 @@ export const coupons: Coupon[] = [
 export const sampleOrders: Order[] = [
   {
     id: "ORD-001",
-    items: [{ id: "ci1", productId: "1", name: "Special Biryani Masala", price: 89, quantity: 2, image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200", weight: "100g" }],
+    items: [{ id: "ci1", productId: "1", slug: "special-biryani-masala-100g", name: "Special Biryani Masala", price: 89, quantity: 2, image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=200", weight: "100g" }],
     total: 178,
     subtotal: 178,
     shipping: 0,
@@ -180,7 +180,7 @@ export const sampleOrders: Order[] = [
   },
   {
     id: "ORD-002",
-    items: [{ id: "ci2", productId: "2", name: "Special Garam Masala", price: 49, quantity: 3, image: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=200", weight: "50g" }],
+    items: [{ id: "ci2", productId: "2", slug: "special-garam-masala-50g", name: "Special Garam Masala", price: 49, quantity: 3, image: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=200", weight: "50g" }],
     total: 147,
     subtotal: 147,
     shipping: 40,

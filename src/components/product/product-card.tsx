@@ -27,7 +27,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
       className="group relative"
     >
       <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-charcoal/50 mb-4">
-        <Link href={`/product/${product.slug}`}>
+        <Link href={`/products/${product.slug}`}>
           <Image
             src={product.images[0]}
             alt={product.name}
@@ -75,7 +75,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         </div>
       </div>
 
-      <Link href={`/product/${product.slug}`}>
+      <Link href={`/products/${product.slug}`}>
         <div className="flex items-center gap-1 mb-1">
           {[...Array(5)].map((_, i) => (
             <Star
