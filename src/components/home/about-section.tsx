@@ -1,23 +1,27 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { Leaf, Shield, CheckCircle, Package } from "lucide-react";
 
 const features = [
-  { icon: Leaf, title: "Premium Ingredients", description: "We source only the finest spices from trusted farms, ensuring rich aroma and authentic taste in every blend." },
-  { icon: Shield, title: "Hygienic Manufacturing", description: "Our spices are processed in clean, sanitized facilities following strict hygiene protocols." },
-  { icon: CheckCircle, title: "FSSAI Certified", description: "All our products meet FSSAI quality standards, guaranteeing safety and purity." },
-  { icon: Package, title: "Freshly Packed", description: "Each pack is sealed at peak freshness to lock in aroma and flavor until it reaches your kitchen." },
+  { icon: Leaf, title: "Premium Ingredients", description: "We source only the finest spices from trusted farms, ensuring rich aroma and authentic taste in every blend.", gradient: "from-emerald-500/20 to-emerald-500/5" },
+  { icon: Shield, title: "Hygienic Manufacturing", description: "Our spices are processed in clean, sanitized facilities following strict hygiene protocols.", gradient: "from-blue-500/20 to-blue-500/5" },
+  { icon: CheckCircle, title: "FSSAI Certified", description: "All our products meet FSSAI quality standards, guaranteeing safety and purity.", gradient: "from-amber-500/20 to-amber-500/5" },
+  { icon: Package, title: "Freshly Packed", description: "Each pack is sealed at peak freshness to lock in aroma and flavor until it reaches your kitchen.", gradient: "from-rose-500/20 to-rose-500/5" },
 ];
 
 export function AboutSection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <section className="relative py-24 bg-charcoal/20">
+    <section ref={ref} className="relative py-28 bg-black overflow-hidden">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gold/3 rounded-full blur-[200px]" />
       <div className="max-w-7xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           className="text-center mb-16"
         >
           <span className="text-gold text-sm tracking-[0.3em] uppercase">Why Choose Us</span>
@@ -26,21 +30,23 @@ export function AboutSection() {
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {features.map((feature, i) => (
             <motion.div
               key={feature.title}
               initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="text-center p-8 rounded-2xl glass hover:border-gold/30 transition-all duration-500 group"
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: i * 0.12 }}
+              className="group relative"
             >
-              <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-gold/10 flex items-center justify-center group-hover:bg-gold/20 transition-all">
-                <feature.icon size={32} className="text-gold" />
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-b opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+              <div className="relative p-8 rounded-2xl glass hover:border-gold/30 transition-all duration-500 h-full">
+                <div className={`w-16 h-16 mx-auto mb-5 rounded-full bg-gradient-to-br ${feature.gradient} flex items-center justify-center group-hover:scale-110 transition-transform duration-500`}>
+                  <feature.icon size={30} className="text-gold" />
+                </div>
+                <h3 className="text-xl font-playfair font-bold text-white mb-3 text-center">{feature.title}</h3>
+                <p className="text-cream/60 text-sm leading-relaxed text-center">{feature.description}</p>
               </div>
-              <h3 className="text-xl font-playfair font-bold text-white mb-3">{feature.title}</h3>
-              <p className="text-cream/60 text-sm leading-relaxed">{feature.description}</p>
             </motion.div>
           ))}
         </div>

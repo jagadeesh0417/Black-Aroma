@@ -1,19 +1,23 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { ProductCard } from "../product/product-card";
 import { products } from "@/lib/dummy-data";
 
 export function FeaturedProducts() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
   const featured = products.filter((p) => p.isFeatured).slice(0, 4);
 
   return (
-    <section className="relative py-24 bg-black">
-      <div className="max-w-7xl mx-auto px-6">
+    <section ref={ref} className="relative py-28 bg-gradient-to-b from-black via-charcoal/10 to-black overflow-hidden">
+      <div className="absolute top-0 left-1/4 w-64 h-64 bg-gold/5 rounded-full blur-[120px]" />
+      <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-primary/5 rounded-full blur-[120px]" />
+      <div className="max-w-7xl mx-auto px-6 relative">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           className="text-center mb-16"
         >
           <span className="text-gold text-sm tracking-[0.3em] uppercase">Our Products</span>
@@ -30,8 +34,6 @@ export function FeaturedProducts() {
             <ProductCard key={product.id} product={product} index={i} />
           ))}
         </div>
-
-
       </div>
     </section>
   );

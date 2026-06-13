@@ -1,8 +1,9 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Heart, ShoppingBag, Star } from "lucide-react";
 import { Product } from "@/types";
 import { formatPrice, calculateDiscount, cn } from "@/lib/utils";
@@ -14,19 +15,22 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-50px" });
   const addItem = useCartStore((s) => s.addItem);
   const { toggleItem, isWishlisted } = useWishlistStore();
   const discount = product.comparePrice ? calculateDiscount(product.price, product.comparePrice) : 0;
 
   return (
     <motion.div
+      ref={ref}
       initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.1 }}
       className="group relative"
     >
       <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-charcoal/50 mb-4">
+        <div className="absolute inset-0 bg-gradient-to-br from-gold/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
         <Link href={`/products/${product.slug}`}>
           <Image
             src={product.images[0]}
@@ -37,9 +41,9 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           />
         </Link>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20" />
 
-        <div className="absolute top-4 left-4 flex flex-col gap-2">
+        <div className="absolute top-4 left-4 flex flex-col gap-2 z-30">
           {discount > 0 && (
             <span className="px-3 py-1 bg-primary text-white text-xs font-semibold rounded-full">
               -{discount}%
@@ -55,7 +59,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         <button
           onClick={() => toggleItem(product.id)}
           className={cn(
-            "absolute top-4 right-4 p-2.5 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100",
+            "absolute top-4 right-4 z-30 p-2.5 rounded-full transition-all duration-300 opacity-0 group-hover:opacity-100",
             isWishlisted(product.id)
               ? "bg-primary text-white"
               : "bg-black/50 text-white hover:bg-black/70"
@@ -64,7 +68,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
           <Heart size={16} className={cn(isWishlisted(product.id) && "fill-current")} />
         </button>
 
-        <div className="absolute bottom-4 left-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">
+        <div className="absolute bottom-4 left-4 right-4 z-30 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">
           <button
             onClick={() => addItem(product)}
             className="w-full py-3 bg-gold text-black font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-gold-light transition-all"
