@@ -15,7 +15,6 @@ const footerLinks = {
   ],
   company: [
     { href: "/about", label: "Our Story" },
-    { href: "/blog", label: "Journal" },
     { href: "/contact", label: "Contact" },
     { href: "/about", label: "Sustainability" },
   ],

@@ -1,4 +1,4 @@
-import { Product, BlogPost, Testimonial, Coupon, Order } from "@/types";
+import { Product, Testimonial, Coupon, Order } from "@/types";
 
 export const products: Product[] = [
   {
@@ -121,45 +121,6 @@ export const testimonials: Testimonial[] = [
     name: "Meera Patel",
     content: "Finally found a masala brand that delivers authentic taste. The 100g packs are perfect for my family of four. Highly recommended!",
     rating: 5,
-  },
-];
-
-export const blogPosts: BlogPost[] = [
-  {
-    id: "1",
-    title: "The Secret to Perfect Biryani: Choosing the Right Masala",
-    slug: "secret-to-perfect-biryani-masala",
-    excerpt: "Discover how the perfect biryani masala blend elevates your rice dishes from ordinary to extraordinary.",
-    content: "The foundation of any great biryani lies in its masala. At Black Aroma, our Special Biryani Masala is crafted with 11 hand-selected spices...",
-    image: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800",
-    author: "Chef Vikram",
-    tags: ["biryani masala", "blending", "tradition"],
-    publishedAt: "2024-05-15",
-    createdAt: "2024-05-15",
-  },
-  {
-    id: "2",
-    title: "Garam Masala: The Heart of Indian Cuisine",
-    slug: "garam-masala-heart-of-indian-cuisine",
-    excerpt: "Learn about the timeless blend that defines Indian cooking and how to use it for maximum flavor.",
-    content: "Garam masala, meaning 'warm spice blend', is the cornerstone of Indian cooking. Our Special Garam Masala brings together 10 premium spices...",
-    image: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=800",
-    author: "Ananya Singh",
-    tags: ["garam masala", "cooking", "premium"],
-    publishedAt: "2024-05-20",
-    createdAt: "2024-05-20",
-  },
-  {
-    id: "3",
-    title: "5 Tips to Enhance Your Cooking with Premium Spice Blends",
-    slug: "tips-enhance-cooking-premium-spices",
-    excerpt: "Simple yet powerful tips to get the most out of your premium spice blends every time you cook.",
-    content: "Using premium spice blends can transform your everyday cooking. Here are five tips from our master blenders...",
-    image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=800",
-    author: "Meera Patel",
-    tags: ["cooking", "recipes", "tips"],
-    publishedAt: "2024-06-01",
-    createdAt: "2024-06-01",
   },
 ];
 
