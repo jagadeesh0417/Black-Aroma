@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { CartSidebar } from "@/components/layout/cart-sidebar";
 import { SearchModal } from "@/components/layout/search-modal";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import { Toaster } from "react-hot-toast";
 import { LenisProvider } from "@/components/providers/lenis-provider";
 
@@ -51,6 +52,7 @@ export default function RootLayout({
           <Header />
           <CartSidebar />
           <SearchModal />
+          <WhatsAppButton />
           <main className="min-h-screen">{children}</main>
           <Footer />
         </LenisProvider>
