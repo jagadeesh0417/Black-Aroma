@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import { ProductCard } from "../product/product-card";
 import { products } from "@/lib/dummy-data";
 
@@ -18,12 +16,12 @@ export function FeaturedProducts() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <span className="text-gold text-sm tracking-[0.3em] uppercase">Collection</span>
+          <span className="text-gold text-sm tracking-[0.3em] uppercase">Our Products</span>
           <h2 className="text-4xl md:text-5xl font-playfair font-bold text-white mt-4">
-            Our Signature Collection
+            Premium Masala <span className="text-gradient">Blends</span>
           </h2>
           <p className="text-cream/60 mt-4 max-w-xl mx-auto">
-            Handpicked spices aged to perfection for the most discerning palates
+            Handcrafted spice blends — Biryani Masala &amp; Garam Masala — available in 50g and 100g packs
           </p>
         </motion.div>
 
@@ -33,20 +31,7 @@ export function FeaturedProducts() {
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-center mt-12"
-        >
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-2 text-gold hover:text-gold-light transition-colors font-medium group"
-          >
-            View Full Collection
-            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </motion.div>
+
       </div>
     </section>
   );

@@ -1,74 +1,48 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { Leaf, Award, Shield, Truck } from "lucide-react";
+import { Leaf, Shield, CheckCircle, Package } from "lucide-react";
 
 const features = [
-  { icon: Leaf, title: "100% Natural", description: "No additives, no preservatives. Just pure spices." },
-  { icon: Award, title: "Premium Quality", description: "Hand-selected from the finest regions of India." },
-  { icon: Shield, title: "Age-Old Wisdom", description: "Traditional methods meet modern quality standards." },
-  { icon: Truck, title: "Direct to Door", description: "Farm-fresh spices delivered to your kitchen." },
+  { icon: Leaf, title: "Premium Ingredients", description: "We source only the finest spices from trusted farms, ensuring rich aroma and authentic taste in every blend." },
+  { icon: Shield, title: "Hygienic Manufacturing", description: "Our spices are processed in clean, sanitized facilities following strict hygiene protocols." },
+  { icon: CheckCircle, title: "FSSAI Certified", description: "All our products meet FSSAI quality standards, guaranteeing safety and purity." },
+  { icon: Package, title: "Freshly Packed", description: "Each pack is sealed at peak freshness to lock in aroma and flavor until it reaches your kitchen." },
 ];
 
 export function AboutSection() {
   return (
-    <section className="relative py-24 bg-charcoal/30">
+    <section className="relative py-24 bg-charcoal/20">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <span className="text-gold text-sm tracking-[0.3em] uppercase">Our Story</span>
-            <h2 className="text-4xl md:text-5xl font-playfair font-bold text-white mt-4 mb-6">
-              Crafted with <span className="text-gradient">Passion</span>
-            </h2>
-            <p className="text-cream/70 leading-relaxed mb-8">
-              At Black Aroma, we believe that great food starts with exceptional spices. 
-              We travel to the source — from the saffron fields of Kashmir to the pepper 
-              vines of Kerala — to bring you the finest ingredients nature has to offer. 
-              Every spice is hand-selected, aged, and packed with love.
-            </p>
-            <div className="grid grid-cols-2 gap-6">
-              {features.map((feature, i) => (
-                <motion.div
-                  key={feature.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="p-4 rounded-xl glass"
-                >
-                  <feature.icon size={24} className="text-gold mb-3" />
-                  <h4 className="text-white font-semibold mb-1">{feature.title}</h4>
-                  <p className="text-cream/50 text-sm">{feature.description}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-16"
+        >
+          <span className="text-gold text-sm tracking-[0.3em] uppercase">Why Choose Us</span>
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold text-white mt-4">
+            Quality You Can <span className="text-gradient">Trust</span>
+          </h2>
+        </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="relative"
-          >
-            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden">
-              <Image
-                src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800"
-                alt="Premium Spices"
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-            </div>
-            <div className="absolute -bottom-6 -left-6 p-6 rounded-2xl glass glow-gold">
-              <p className="text-4xl font-playfair font-bold text-gold">50+</p>
-              <p className="text-cream/70 text-sm">Years of Heritage</p>
-            </div>
-          </motion.div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {features.map((feature, i) => (
+            <motion.div
+              key={feature.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="text-center p-8 rounded-2xl glass hover:border-gold/30 transition-all duration-500 group"
+            >
+              <div className="w-16 h-16 mx-auto mb-5 rounded-full bg-gold/10 flex items-center justify-center group-hover:bg-gold/20 transition-all">
+                <feature.icon size={32} className="text-gold" />
+              </div>
+              <h3 className="text-xl font-playfair font-bold text-white mb-3">{feature.title}</h3>
+              <p className="text-cream/60 text-sm leading-relaxed">{feature.description}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
