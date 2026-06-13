@@ -67,7 +67,7 @@ export const products: Product[] = [
     weight: "50g",
     inStock: true,
     stockCount: 120,
-    isFeatured: false,
+    isFeatured: true,
     rating: 4.6,
     reviewCount: 44,
     ingredients: ["Cardamom", "Cinnamon", "Clove", "Black Pepper", "Cumin", "Coriander", "Bay Leaf", "Star Anise", "Fennel"],
