@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Camera, Play, Globe, Share, Heart, Mail, Phone, MapPin } from "lucide-react";
 
@@ -32,9 +33,14 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           <div className="lg:col-span-2">
-            <Link href="/" className="text-2xl font-playfair font-bold">
-              <span className="text-white">BLACK</span>
-              <span className="text-gold"> AROMA</span>
+            <Link href="/" className="flex items-center gap-3">
+              <div className="relative w-10 h-10">
+                <Image src="/logo.png" alt="BLACK AROMA" fill className="object-contain" />
+              </div>
+              <span className="text-2xl font-playfair font-bold">
+                <span className="text-white">BLACK</span>
+                <span className="text-gold"> AROMA</span>
+              </span>
             </Link>
             <p className="mt-4 text-cream/60 text-sm leading-relaxed max-w-sm">
               Love in Every Spice. Hand-selected premium spices from the finest regions of India. Aged to perfection for unparalleled flavor.

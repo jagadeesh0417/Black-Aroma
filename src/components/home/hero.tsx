@@ -68,7 +68,7 @@ export function Hero() {
           className="mb-6"
         >
           <span className="inline-block px-4 py-2 text-xs tracking-[0.3em] uppercase text-gold border border-gold/30 rounded-full glass">
-            Premium Masala Since 2024
+            Premium Masala Blends
           </span>
         </motion.div>
 
@@ -82,7 +82,7 @@ export function Hero() {
         </p>
 
         <p className="text-base md:text-lg text-cream/60 max-w-xl mx-auto mt-4">
-          Hand-selected premium spices from the finest regions of India. Aged to perfection for unparalleled flavor.
+          Premium spice blends crafted for authentic Indian flavors. Biryani masala, garam masala — made with love.
         </p>
 
         <div ref={ctaRef} className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12">

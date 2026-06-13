@@ -14,7 +14,7 @@ export default function AdminSEOPage() {
     keywords: "premium masala, garam masala, spices, black aroma, indian spices, luxury spices",
     ogTitle: "BLACK AROMA | Premium Masala",
     ogDescription: "Love in Every Spice - Hand-selected premium spices from India",
-    ogImage: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=1200",
+    ogImage: "https://images.unsplash.com/photo-1532336414038-cf19250c5757?w=1200",
     twitterHandle: "@blackaroma",
     googleAnalytics: "G-XXXXXXXXXX",
   });

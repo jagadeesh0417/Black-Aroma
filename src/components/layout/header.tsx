@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingBag, Heart, Search, Menu, X, User } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -39,15 +40,18 @@ export function Header() {
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-20">
-          <Link href="/" className="flex items-center gap-2 group">
+          <Link href="/" className="flex items-center gap-3 group">
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="text-2xl font-playfair font-bold"
+              className="relative w-10 h-10"
             >
+              <Image src="/logo.png" alt="BLACK AROMA" fill className="object-contain" priority />
+            </motion.div>
+            <span className="hidden sm:block text-xl font-playfair font-bold">
               <span className="text-white">BLACK</span>
               <span className="text-gold"> AROMA</span>
-            </motion.div>
+            </span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
