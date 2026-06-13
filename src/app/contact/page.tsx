@@ -9,8 +9,8 @@ import toast from "react-hot-toast";
 
 const contactInfo = [
   { icon: Mail, label: "Email", value: "hello@blackaroma.com", desc: "We respond within 24 hours" },
-  { icon: Phone, label: "Phone", value: "+91 1800-123-BLACK", desc: "Mon-Sat, 9AM-6PM IST" },
-  { icon: MapPin, label: "Address", value: "42 Spice Route, Andheri East", desc: "Mumbai, Maharashtra 400093, India" },
+  { icon: Phone, label: "Phone", value: "+91 7676978854", desc: "Mon-Sat, 9AM-6PM IST" },
+  { icon: MapPin, label: "Address", value: "Nagarbhavi", desc: "Bangalore - 560 072, Karnataka, India" },
   { icon: Clock, label: "Hours", value: "Mon - Sat: 9:00 AM - 6:00 PM", desc: "Sunday: Closed" },
 ];
 

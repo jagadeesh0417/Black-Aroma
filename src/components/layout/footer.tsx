@@ -64,11 +64,11 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-3 text-cream/60 text-sm">
                 <Phone size={14} className="text-gold" />
-                +91 1800-123-BLACK
+                +91 7676978854
               </div>
               <div className="flex items-center gap-3 text-cream/60 text-sm">
                 <MapPin size={14} className="text-gold" />
-                Mumbai, Maharashtra, India
+                Nagarbhavi, Bangalore - 560 072
               </div>
             </div>
           </div>
