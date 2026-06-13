@@ -1,22 +1,22 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { HeroScene } from "./hero-scene";
 
+const floatDuration = 3;
+
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    setLoaded(true);
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".hero-content > *",
-        { y: 60, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, stagger: 0.15, ease: "power3.out" }
-      );
+      gsap.fromTo(".hero-line", { width: 0 }, { width: "6rem", duration: 1, delay: 0.5, ease: "power3.out" });
     }, containerRef);
     return () => ctx.revert();
   }, []);
@@ -25,89 +25,140 @@ export function Hero() {
     <section ref={containerRef} className="relative min-h-screen flex items-center overflow-hidden bg-black">
       <HeroScene />
 
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent z-10" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30 z-10" />
 
       <div className="relative z-20 max-w-7xl mx-auto px-6 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
-          <div className="hero-content">
+        <div className="grid lg:grid-cols-2 gap-16 items-center min-h-[80vh]">
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={loaded ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="flex items-center gap-4 mb-6"
+            >
+              <div className="hero-line h-px bg-gold/60" />
+              <span className="text-gold text-xs tracking-[0.3em] uppercase">Premium Masala Blends</span>
+            </motion.div>
+
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-              className="mb-6"
+              animate={loaded ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
             >
-              <div className="relative w-24 h-24 md:w-32 md:h-32 mb-4">
-                <Image src="/logo.png" alt="BLACK AROMA" fill className="object-contain drop-shadow-[0_0_20px_rgba(212,165,90,0.3)]" />
+              <div className="relative w-20 h-20 md:w-28 md:h-28 mb-6">
+                <Image src="/logo.png" alt="BLACK AROMA" fill className="object-contain drop-shadow-[0_0_30px_rgba(212,165,90,0.4)]" />
               </div>
             </motion.div>
 
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-playfair font-bold text-white mb-4 leading-tight">
-              BLACK <span className="text-gradient">AROMA</span>
-            </h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 40 }}
+              animate={loaded ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-playfair font-bold text-white mb-4 leading-[1.1]"
+            >
+              BLACK <br />
+              <span className="text-gradient">AROMA</span>
+            </motion.h1>
 
-            <p className="text-xl md:text-2xl text-gold font-playfair italic mb-8 drop-shadow-[0_0_10px_rgba(212,165,90,0.3)]">
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={loaded ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              className="text-xl md:text-2xl text-gold font-playfair italic mb-6 drop-shadow-[0_0_15px_rgba(212,165,90,0.3)]"
+            >
               &ldquo;Authentic Spices, Rich Aroma&rdquo;
-            </p>
+            </motion.p>
 
-            <p className="text-cream/60 max-w-lg mb-10 leading-relaxed text-lg">
-              Premium masala blends crafted with tradition. Biryani Masala &amp; Garam Masala — made with love, packed with flavor.
-            </p>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={loaded ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.7 }}
+              className="text-cream/60 max-w-lg mb-8 leading-relaxed text-base md:text-lg"
+            >
+              Premium biryani masala &amp; garam masala — handcrafted with tradition, packed with authentic flavor.
+            </motion.p>
 
-            <div className="flex flex-col sm:flex-row items-start gap-4">
-              <a
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={loaded ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.6, delay: 0.9 }}
+              className="flex flex-col sm:flex-row items-start gap-4"
+            >
+              <motion.a
                 href="https://wa.me/917676978854?text=Hi%20Black%20Aroma!%20I%20want%20to%20place%20an%20order."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative px-10 py-4 bg-[#25D366] text-white font-semibold rounded-lg overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(37,211,102,0.4)] flex items-center gap-2 text-lg"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="group relative px-10 py-4 bg-[#25D366] text-white font-semibold rounded-lg overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(37,211,102,0.4)] flex items-center gap-2 text-base sm:text-lg"
               >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-6 h-6"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 sm:w-6 sm:h-6"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
                 Order on WhatsApp
-              </a>
-              <Link
-                href="/products"
-                className="group relative px-10 py-4 border border-gold/50 text-gold rounded-lg overflow-hidden transition-all duration-300 hover:border-gold text-lg"
-              >
-                <span className="relative z-10">Explore Collection</span>
-                <div className="absolute inset-0 bg-gold/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-              </Link>
-            </div>
-          </div>
-
-          <div className="hidden lg:flex items-center justify-center relative">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1.2, delay: 0.3 }}
-              className="relative"
-            >
-              <div className="relative w-80 h-80 xl:w-96 xl:h-96">
-                <div className="absolute inset-0 rounded-full bg-gold/10 blur-3xl animate-pulse" />
-                <Image
-                  src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800"
-                  alt="Premium Masala Blends"
-                  fill
-                  className="object-contain drop-shadow-2xl"
-                  priority
-                />
-              </div>
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-                className="absolute -bottom-4 -left-4 p-4 rounded-xl glass glow-gold"
-              >
-                <p className="text-2xl font-playfair font-bold text-gold">4</p>
-                <p className="text-cream/70 text-xs">Premium Blends</p>
-              </motion.div>
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-                className="absolute -top-4 -right-4 p-4 rounded-xl glass glow-gold"
-              >
-                <p className="text-2xl font-playfair font-bold text-gold">10K+</p>
-                <p className="text-cream/70 text-xs">Happy Customers</p>
+              </motion.a>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Link
+                  href="/products"
+                  className="group relative px-10 py-4 border border-gold/50 text-gold rounded-lg overflow-hidden transition-all duration-300 hover:border-gold text-base sm:text-lg inline-flex items-center"
+                >
+                  <span className="relative z-10">Explore Collection</span>
+                  <div className="absolute inset-0 bg-gold/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                </Link>
               </motion.div>
             </motion.div>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 100 }}
+            animate={loaded ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 1, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="hidden lg:flex items-center justify-center relative"
+          >
+            <motion.div
+              animate={{ y: [0, -15, 0] }}
+              transition={{ repeat: Infinity, duration: floatDuration, ease: "easeInOut" }}
+              className="relative"
+            >
+              <div className="relative w-72 h-72 xl:w-96 xl:h-96">
+                <motion.div
+                  animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+                  transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                  className="absolute inset-0 rounded-full bg-gold blur-3xl"
+                />
+                <motion.div
+                  animate={{ scale: [1, 1.1, 1], opacity: [0.1, 0.2, 0.1] }}
+                  transition={{ repeat: Infinity, duration: 3, ease: "easeInOut", delay: 0.5 }}
+                  className="absolute inset-0 rounded-full bg-primary blur-3xl"
+                />
+                <div className="relative w-full h-full flex items-center justify-center">
+                  <Image
+                    src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800"
+                    alt="Premium Masala Blends"
+                    width={400}
+                    height={400}
+                    className="object-contain drop-shadow-2xl w-full h-full"
+                    priority
+                  />
+                </div>
+              </div>
+
+              <motion.div
+                animate={{ y: [0, 10, 0] }}
+                transition={{ repeat: Infinity, duration: floatDuration + 1, ease: "easeInOut", delay: 0.3 }}
+                className="absolute -bottom-2 -left-2 p-4 rounded-xl glass glow-gold backdrop-blur-xl"
+              >
+                <p className="text-xl md:text-2xl font-playfair font-bold text-gold">4</p>
+                <p className="text-cream/70 text-xs">Premium Blends</p>
+              </motion.div>
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ repeat: Infinity, duration: floatDuration - 0.5, ease: "easeInOut", delay: 0.6 }}
+                className="absolute -top-2 -right-2 p-4 rounded-xl glass glow-gold backdrop-blur-xl"
+              >
+                <p className="text-xl md:text-2xl font-playfair font-bold text-gold">10K+</p>
+                <p className="text-cream/70 text-xs">Happy Customers</p>
+              </motion.div>
+            </motion.div>
+          </motion.div>
         </div>
       </div>
     </section>
