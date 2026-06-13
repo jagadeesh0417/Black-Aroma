@@ -5,24 +5,17 @@ import Image from "next/image";
 import { Award, Leaf, Shield, Users, Sparkles, Heart } from "lucide-react";
 
 const stats = [
-  { value: "50+", label: "Years of Heritage" },
-  { value: "200+", label: "Premium Spices" },
-  { value: "50K+", label: "Happy Customers" },
+  { value: "4", label: "Premium Blends" },
+  { value: "10+", label: "Spices Sourced" },
+  { value: "10K+", label: "Happy Customers" },
   { value: "4.9", label: "Average Rating" },
 ];
 
 const values = [
-  { icon: Leaf, title: "Farm to Table", desc: "We source directly from farmers, ensuring fair trade and the highest quality spices." },
-  { icon: Award, title: "Uncompromising Quality", desc: "Every batch is tested for purity, potency, and freshness before reaching your kitchen." },
-  { icon: Shield, title: "Traditional Wisdom", desc: "Our methods blend ancient aging techniques with modern quality standards." },
-  { icon: Users, title: "Community First", desc: "We empower local farming communities and preserve traditional spice cultivation." },
-];
-
-const team = [
-  { name: "Chef Vikram Singh", role: "Master Blender", image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400" },
-  { name: "Ananya Sharma", role: "Head of Quality", image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400" },
-  { name: "Arun Patel", role: "Supply Chain Director", image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400" },
-  { name: "Priya Mehta", role: "Customer Experience", image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400" },
+  { icon: Leaf, title: "Quality Ingredients", desc: "We carefully select every spice to ensure authentic flavor in every blend." },
+  { icon: Award, title: "Uncompromising Quality", desc: "Every batch is crafted with precision to deliver consistent taste and aroma." },
+  { icon: Shield, title: "Traditional Recipes", desc: "Our blends honor authentic Indian recipes passed down through generations." },
+  { icon: Users, title: "Community First", desc: "We believe in bringing people together through the joy of food and shared meals." },
 ];
 
 export default function AboutPage() {
@@ -39,11 +32,14 @@ export default function AboutPage() {
               Love in Every{" "}
               <span className="text-gradient">Spice</span>
             </h1>
-            <p className="text-xl text-cream/70 leading-relaxed max-w-3xl mx-auto">
-              At BLACK AROMA, we believe that great food starts with exceptional spices. 
-              For over five decades, we have traveled to the source — from the saffron fields 
-              of Kashmir to the pepper vines of Kerala — to bring you the finest ingredients 
-              nature has to offer.
+            <p className="text-xl text-cream/70 leading-relaxed max-w-4xl mx-auto">
+              Black Aroma was born from a passion for bringing people together through food. 
+              We believe that the aroma of spices has the power to create memories, celebrate 
+              traditions, and turn everyday meals into special moments. Inspired by authentic 
+              flavors and crafted with carefully selected ingredients, our mission is to deliver 
+              spices that bring warmth, taste, and joy to every kitchen. At Black Aroma, every 
+              pack is more than just a blend of spices — it's a promise of quality, tradition, 
+              and unforgettable flavor.
             </p>
           </motion.div>
         </div>
@@ -75,19 +71,19 @@ export default function AboutPage() {
             <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
               <span className="text-gold text-sm tracking-[0.3em] uppercase">Our Mission</span>
               <h2 className="text-4xl md:text-5xl font-playfair font-bold text-white mt-4 mb-6">
-                Crafting Excellence Since{" "}
-                <span className="text-gradient">1974</span>
+                Bringing People Together{" "}
+                <span className="text-gradient">Through Food</span>
               </h2>
               <p className="text-cream/70 leading-relaxed mb-6">
-                What started as a small family operation has grown into India&apos;s most 
-                trusted premium spice house. Our secret? We never compromise on quality. 
-                Every spice in our collection is hand-selected, aged in optimal conditions, 
-                and packed at the peak of its flavor.
+                Black Aroma was born from a passion for bringing people together through food. 
+                We believe that the aroma of spices has the power to create memories, celebrate 
+                traditions, and turn everyday meals into special moments.
               </p>
               <p className="text-cream/70 leading-relaxed">
-                From the smoky hills of Sikkim to the sun-drenched fields of Kerala, 
-                we work directly with farmers who share our passion for perfection. 
-                This is not just spice — it is love, carefully bottled.
+                Inspired by authentic flavors and crafted with carefully selected ingredients, 
+                our mission is to deliver spices that bring warmth, taste, and joy to every 
+                kitchen. Every pack is more than just a blend of spices — it&apos;s a promise 
+                of quality, tradition, and unforgettable flavor.
               </p>
             </motion.div>
             <motion.div
@@ -134,28 +130,34 @@ export default function AboutPage() {
       <section className="py-24 bg-charcoal/20">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
-            <span className="text-gold text-sm tracking-[0.3em] uppercase">Team</span>
+            <span className="text-gold text-sm tracking-[0.3em] uppercase">Founder</span>
             <h2 className="text-4xl md:text-5xl font-playfair font-bold text-white mt-4">
-              Meet Our <span className="text-gradient">Artisans</span>
+              Meet Our <span className="text-gradient">Founder</span>
             </h2>
           </motion.div>
-          <div className="grid md:grid-cols-4 gap-8">
-            {team.map((member, i) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="text-center group"
-              >
-                <div className="relative w-40 h-40 mx-auto mb-6 rounded-full overflow-hidden ring-2 ring-gold/20 group-hover:ring-gold/50 transition-all">
-                  <Image src={member.image} alt={member.name} fill className="object-cover" />
-                </div>
-                <h3 className="text-xl font-playfair text-white">{member.name}</h3>
-                <p className="text-gold text-sm mt-1">{member.role}</p>
-              </motion.div>
-            ))}
+          <div className="max-w-xs mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center group"
+            >
+              <div className="relative w-48 h-48 mx-auto mb-6 rounded-full overflow-hidden ring-2 ring-gold/20 group-hover:ring-gold/50 transition-all">
+                <Image
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400"
+                  alt="Mohan G"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <h3 className="text-2xl font-playfair text-white">Mohan G</h3>
+              <p className="text-gold text-lg mt-1">Founder</p>
+              <p className="text-cream/60 mt-4 max-w-md mx-auto leading-relaxed">
+                Driven by a passion for authentic flavors, Mohan G founded Black Aroma 
+                with a vision to bring the warmth of traditional Indian spices to every 
+                kitchen. His commitment to quality and tradition is the heart of everything we do.
+              </p>
+            </motion.div>
           </div>
         </div>
       </section>
